@@ -291,4 +291,5 @@ setInterval(syncPlayback, 3000);
 (async () => {
 await handleAuthCallback();
 syncPlayback();
+fetchRecentlyPlayed();
 })();
