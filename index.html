@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Afterhours — a Spotify listening room</title>
-  <meta name="theme-color" content="#100f18" />
+  <title>Afterhours.exe — your little music room</title>
+  <meta name="theme-color" content="#75b9ed" />
   <meta name="description" content="A quiet little listening room for your Spotify queue." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -17,22 +17,22 @@
   <div class="orb orb-3"></div>
 
   <header class="top-bar">
-    <div class="brand-pill"><span>AFTERHOURS</span><small>your room, your radio · vol. 01</small></div>
+    <div class="brand-pill"><span>afterhours.exe</span><small>your little corner of the internet</small></div>
 
     <div class="mode-switcher" aria-label="Choose your player">
-      <button class="mode-btn active" onclick="switchMode('vinyl', this)">01&nbsp; VINYL</button>
-      <button class="mode-btn" onclick="switchMode('mp3', this)">02&nbsp; POCKET</button>
-      <button class="mode-btn" onclick="switchMode('wave', this)">03&nbsp; SIGNAL</button>
+      <button class="mode-btn active" onclick="switchMode('vinyl', this)">VINYL</button>
+      <button class="mode-btn" onclick="switchMode('mp3', this)">MP3</button>
+      <button class="mode-btn" onclick="switchMode('wave', this)">WAVEFORM</button>
     </div>
 
     <div class="auth-actions">
-      <button class="btn-spotify" id="auth-btn" onclick="loginWithSpotify()">Connect Spotify</button>
+      <button class="btn-spotify" id="auth-btn" onclick="loginWithSpotify()">♫ Connect Spotify</button>
       <button class="btn-logout" id="logout-btn" onclick="logoutSpotify()">Log Out</button>
     </div>
   </header>
 
   <main class="stage">
-    <section class="player-deck" aria-label="Now playing">
+    <section class="player-deck xp-window" aria-label="Now playing"><div class="window-titlebar"><span><span class="window-icon">♫</span> now playing — the big stereo</span><span class="window-controls"><i>_</i><i>□</i><i>×</i></span></div><div class="player-inner">
       <!-- VIEW 1: SPINNING VINYL -->
       <div class="view-panel active" id="view-vinyl">
         <div class="vinyl-layout">
@@ -122,18 +122,16 @@
           </div>
         </div>
       </div>
-    </section>
+    </div></section>
 
     <aside class="side-panel">
-      <div class="glass-card lyrics-box">
-        <div class="card-header"><span>THE LYRIC SHEET</span><span>01 / WORDS</span></div>
+      <div class="glass-card lyrics-box xp-window"><div class="window-titlebar small-titlebar"><span><span class="window-icon">♫</span> lyric_pad.txt</span><span class="window-controls"><i>_</i><i>□</i><i>×</i></span></div><div class="window-content"><div class="card-header"><span>WORDS TO THE SONG</span><span>♪ ♪ ♪</span></div>
         <div class="lyrics-scroll" id="lyrics-container">
           <div class="lyric-line active">Play a song on Spotify to load synced lyrics...</div>
         </div>
-      </div>
+      </div></div>
 
-      <div class="glass-card queue-box">
-        <div class="card-header"><span>ON THE NIGHTSTAND</span><span>02 / NEXT</span></div>
+      <div class="glass-card queue-box xp-window"><div class="window-titlebar small-titlebar"><span><span class="window-icon">▤</span> recently_played.log</span><span class="window-controls"><i>_</i><i>□</i><i>×</i></span></div><div class="window-content"><div class="card-header"><span>YOU WERE LISTENING TO...</span><span>HISTORY</span></div>
         <div class="queue-list" id="queue-list">
           <div class="queue-item">
             <div class="queue-meta">
@@ -141,11 +139,12 @@
               <div class="q-artist">Your upcoming tracks will show up here</div>
             </div>
           </div>
-        </div>
+        </div></div>
       </div>
     </aside>
   </main>
 
+<div class="desktop-note">✿ a tiny corner of the internet <span>•</span> made for listening</div><div class="taskbar"><span class="start-button">✿ start</span><span class="taskbar-tab">♫ afterhours.exe</span><span class="taskbar-clock" id="taskbar-clock">11:11 PM</span></div>
   <script src="app.js"></script>
 </body>
 </html>
