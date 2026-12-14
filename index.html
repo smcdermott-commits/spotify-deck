@@ -17,12 +17,12 @@
   <div class="orb orb-3"></div>
 
   <header class="top-bar">
-    <div class="brand-pill">AFTERHOURS / AUDIO ROOM</div>
+    <div class="brand-pill"><span>AFTERHOURS</span><small>your room, your radio · vol. 01</small></div>
 
-    <div class="mode-switcher">
-      <button class="mode-btn active" onclick="switchMode('vinyl', this)">VINYL</button>
-      <button class="mode-btn" onclick="switchMode('mp3', this)">MP3</button>
-      <button class="mode-btn" onclick="switchMode('wave', this)">WAVE</button>
+    <div class="mode-switcher" aria-label="Choose your player">
+      <button class="mode-btn active" onclick="switchMode('vinyl', this)">01&nbsp; VINYL</button>
+      <button class="mode-btn" onclick="switchMode('mp3', this)">02&nbsp; POCKET</button>
+      <button class="mode-btn" onclick="switchMode('wave', this)">03&nbsp; SIGNAL</button>
     </div>
 
     <div class="auth-actions">
@@ -32,7 +32,7 @@
   </header>
 
   <main class="stage">
-    <section class="player-deck">
+    <section class="player-deck" aria-label="Now playing">
       <!-- VIEW 1: SPINNING VINYL -->
       <div class="view-panel active" id="view-vinyl">
         <div class="vinyl-layout">
@@ -70,13 +70,13 @@
           <div class="mp3-screen">
             <div class="mp3-status">
               <span id="m-state">▶ READY</span>
-              <span>192KBPS 🔋</span>
+              <span>192 KBPS&nbsp; · &nbsp;BATTERY OK</span>
             </div>
             <div class="mp3-main">
               <img class="mp3-art" id="mp3-art" src="https://placehold.co" alt="Cover" />
               <div class="mp3-meta">
                 <div class="mp3-title" id="m-title">Dreamscape FM</div>
-                <div class="mp3-artist" id="m-artist">Y2K Audio Deck</div>
+                <div class="mp3-artist" id="m-artist">AFTERHOURS</div>
               </div>
             </div>
             <div>
@@ -126,14 +126,14 @@
 
     <aside class="side-panel">
       <div class="glass-card lyrics-box">
-        <div class="card-header"><span>Synced lyrics</span><span>LRCLIB</span></div>
+        <div class="card-header"><span>THE LYRIC SHEET</span><span>01 / WORDS</span></div>
         <div class="lyrics-scroll" id="lyrics-container">
           <div class="lyric-line active">Play a song on Spotify to load synced lyrics...</div>
         </div>
       </div>
 
       <div class="glass-card queue-box">
-        <div class="card-header"><span>Up next</span><span>QUEUE</span></div>
+        <div class="card-header"><span>ON THE NIGHTSTAND</span><span>02 / NEXT</span></div>
         <div class="queue-list" id="queue-list">
           <div class="queue-item">
             <div class="queue-meta">
