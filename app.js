@@ -275,7 +275,10 @@ function highlightActiveLyric() {
   const activeEl = document.getElementById("lyric-" + activeIdx);
   if (activeEl) {
     activeEl.classList.add("active");
-    activeEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    // Scroll only the lyrics pane; scrollIntoView can move the whole page.
+    const pane = document.getElementById("lyrics-container");
+    const targetTop = activeEl.offsetTop - pane.offsetTop - (pane.clientHeight / 2) + (activeEl.clientHeight / 2);
+    pane.scrollTop = targetTop;
   }
 }
 
