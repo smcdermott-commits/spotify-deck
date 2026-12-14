@@ -1,6 +1,6 @@
 const CLIENT_ID = "ed1dbbcd57e2430590b68ae1571bfa01";
 const REDIRECT_URI = window.location.origin + window.location.pathname;
-const SCOPES = "user-read-currently-playing user-read-playback-state user-modify-playback-state";
+const SCOPES = "user-read-currently-playing user-read-playback-state user-modify-playback-state user-read-recently-played";
 
 let accessToken = localStorage.getItem("sp_token") || null;
 let isPlaying = false;
@@ -167,7 +167,7 @@ async function syncPlayback() {
   if (state.item.id !== currentTrackId) {
     currentTrackId = state.item.id;
     fetchLyrics(title, state.item.artists[0].name, Math.round(trackDurationMs / 1000));
-    fetchQueue();
+    fetchRecentlyPlayed();
   }
 }
 
@@ -196,21 +196,40 @@ async function playerAction(action) {
   setTimeout(syncPlayback, 400);
 }
 
-// ================= UP NEXT QUEUE =================
-async function fetchQueue() {
-  const data = await spotifyFetch("/me/player/queue");
+// ================= RECENTLY PLAYED =================
+async function fetchRecentlyPlayed() {
+  const data = await spotifyFetch("/me/player/recently-played?limit=8");
   const list = document.getElementById("queue-list");
-  if (!data || !data.queue || data.queue.length === 0) return;
+  if (!list) return;
+  if (!data || !data.items || data.items.length === 0) {
+    list.innerHTML = '<div class="q-artist">Your listening history will appear here.</div>';
+    return;
+  }
 
-  list.innerHTML = data.queue.slice(0, 6).map(track => `
-    <div class="queue-item">
-      <img src="${track.album.images[2]?.url || track.album.images[0]?.url || ''}" alt="">
-      <div class="queue-meta">
-        <div class="q-title">${track.name}</div>
-        <div class="q-artist">${track.artists.map(a => a.name).join(", ")}</div>
+  list.innerHTML = data.items.map(item => {
+    const track = item.track;
+    const art = track.album.images[2]?.url || track.album.images[0]?.url || "";
+    const played = new Date(item.played_at);
+    const ago = formatTimeAgo(played);
+    return `
+      <div class="queue-item">
+        <img src="${art}" alt="">
+        <div class="queue-meta">
+          <div class="q-title">${track.name}</div>
+          <div class="q-artist">${track.artists.map(a => a.name).join(", ")} · ${ago}</div>
+        </div>
       </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
+}
+
+function formatTimeAgo(date) {
+  const minutes = Math.max(0, Math.floor((Date.now() - date.getTime()) / 60000));
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return minutes + "m ago";
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return hours + "h ago";
+  return Math.floor(hours / 24) + "d ago";
 }
 
 // ================= SYNCED LYRICS (LRCLIB) =================
