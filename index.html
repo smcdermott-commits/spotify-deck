@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Y2K Audio Deck // Now Playing</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet" />
+  <title>Afterhours — a Spotify listening room</title>
+  <meta name="theme-color" content="#100f18" />
+  <meta name="description" content="A quiet little listening room for your Spotify queue." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -15,12 +17,12 @@
   <div class="orb orb-3"></div>
 
   <header class="top-bar">
-    <div class="brand-pill">✦ Y2K AUDIO DECK</div>
+    <div class="brand-pill">AFTERHOURS / AUDIO ROOM</div>
 
     <div class="mode-switcher">
-      <button class="mode-btn active" onclick="switchMode('vinyl', this)">💿 VINYL</button>
-      <button class="mode-btn" onclick="switchMode('mp3', this)">📟 MP3</button>
-      <button class="mode-btn" onclick="switchMode('wave', this)">〰️ WAVE</button>
+      <button class="mode-btn active" onclick="switchMode('vinyl', this)">VINYL</button>
+      <button class="mode-btn" onclick="switchMode('mp3', this)">MP3</button>
+      <button class="mode-btn" onclick="switchMode('wave', this)">WAVE</button>
     </div>
 
     <div class="auth-actions">
@@ -48,7 +50,7 @@
 
           <div class="track-info">
             <div class="track-title" id="v-title">Dreamscape FM</div>
-            <div class="track-artist" id="v-artist">Connect Spotify to Spin</div>
+            <div class="track-artist" id="v-artist">Connect Spotify to begin listening</div>
             <div class="progress-wrap">
               <div class="progress-bar"><div class="progress-fill" id="v-fill"></div></div>
               <div class="time-row"><span id="v-cur">0:00</span><span id="v-dur">0:00</span></div>
@@ -124,19 +126,19 @@
 
     <aside class="side-panel">
       <div class="glass-card lyrics-box">
-        <div class="card-header"><span>✦ Synced Lyrics</span><span>LRCLIB</span></div>
+        <div class="card-header"><span>Synced lyrics</span><span>LRCLIB</span></div>
         <div class="lyrics-scroll" id="lyrics-container">
           <div class="lyric-line active">Play a song on Spotify to load synced lyrics...</div>
         </div>
       </div>
 
       <div class="glass-card queue-box">
-        <div class="card-header"><span>✦ Up Next</span><span>QUEUE</span></div>
+        <div class="card-header"><span>Up next</span><span>QUEUE</span></div>
         <div class="queue-list" id="queue-list">
           <div class="queue-item">
             <div class="queue-meta">
-              <div class="q-title">Waiting for Spotify...</div>
-              <div class="q-artist">Your upcoming queue will appear here</div>
+              <div class="q-title">Nothing queued yet</div>
+              <div class="q-artist">Your upcoming tracks will show up here</div>
             </div>
           </div>
         </div>
