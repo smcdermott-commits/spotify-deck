@@ -55,6 +55,10 @@ function makeButterflyCells() {
     const r = Math.exp(Math.cos(t)) - 2 * Math.cos(4 * t) + Math.pow(Math.sin(t / 12), 5);
     points.push({x: Math.sin(t) * r, y: Math.cos(t) * r});
   }
+  const bounds=points.reduce((b,p)=>({minX:Math.min(b.minX,p.x),maxX:Math.max(b.maxX,p.x),minY:Math.min(b.minY,p.y),maxY:Math.max(b.maxY,p.y)}),{minX:Infinity,maxX:-Infinity,minY:Infinity,maxY:-Infinity});
+  const midX=(bounds.minX+bounds.maxX)/2,midY=(bounds.minY+bounds.maxY)/2;
+  const halfX=(bounds.maxX-bounds.minX)/2,halfY=(bounds.maxY-bounds.minY)/2;
+  points.forEach(p=>{p.x=((p.x-midX)/halfX)*1.48;p.y=((p.y-midY)/halfY)*1.27;});
   const inside = (x,y) => {
     let hit = false;
     for (let i=0,j=points.length-1;i<points.length;j=i++) {
