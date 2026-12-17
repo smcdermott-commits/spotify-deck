@@ -542,48 +542,47 @@ setInterval(fetchQueue, 15000);
 })();
 
 
-/* Movable listening panels — positions persist in this browser. */
+/* Movable listening panels — drag anywhere on a panel and positions persist. */
 (()=>{
  const key="afterhours-panel-positions";
  const panels=[
-  {id:"vinyl",el:document.querySelector('[data-drag-panel="vinyl"]'),handle:()=>document.querySelector(".vinyl-drag-grip")},
-  {id:"lyrics",el:document.querySelector(".lyrics-box"),handle:()=>document.querySelector(".lyrics-box .panel-heading")},
-  {id:"next",el:document.querySelector(".next-box"),handle:()=>document.querySelector(".next-box .panel-heading")},
-  {id:"history",el:document.querySelector(".history-box"),handle:()=>document.querySelector(".history-box .panel-heading")}
+  {id:"vinyl",el:document.querySelector('[data-drag-panel="vinyl"]')},
+  {id:"lyrics",el:document.querySelector(".lyrics-box")},
+  {id:"next",el:document.querySelector(".next-box")},
+  {id:"history",el:document.querySelector(".history-box")}
  ];
  let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")}catch{}
  panels.forEach(p=>{
   if(!p.el)return;
-  p.el.classList.add("is-draggable");
   const pos=saved[p.id];
   if(pos&&Number.isFinite(pos.x)&&Number.isFinite(pos.y))p.el.style.translate=pos.x+"px "+pos.y+"px";
-  const handle=p.handle();if(!handle)return;
-  if(p.id!=="vinyl")handle.classList.add("drag-handle");
-  handle.setAttribute("title","Drag to move this panel");
-  handle.addEventListener("pointerdown",e=>{
-   if(e.target.closest("button,a,input"))return;
-   if(e.button!==0)return;
+  p.el.classList.add("is-draggable");
+  p.el.addEventListener("pointerdown",e=>{
+   if(e.button!==0||e.target.closest("button,a,input,textarea,select,[contenteditable='true']"))return;
+   if(e.target.closest(".panel-heading span")&&e.target.closest(".panel-heading").contains(e.target)){}
    e.preventDefault();
    const startX=e.clientX,startY=e.clientY;
-   const current=saved[p.id]||{x:0,y:0};
-   const base={x:current.x||0,y:current.y||0};
-   handle.setPointerCapture?.(e.pointerId);
+   const base=saved[p.id]||{x:0,y:0};
+   const pointerId=e.pointerId;
    p.el.classList.add("is-dragging");
+   p.el.setPointerCapture?.(pointerId);
    const move=ev=>{
+    if(ev.pointerId!==pointerId)return;
     const next={x:base.x+ev.clientX-startX,y:base.y+ev.clientY-startY};
     p.el.style.translate=next.x+"px "+next.y+"px";
     saved[p.id]=next;
    };
-   const end=()=>{
+   const end=ev=>{
+    if(ev.pointerId!==pointerId)return;
     p.el.classList.remove("is-dragging");
     try{localStorage.setItem(key,JSON.stringify(saved))}catch{}
-    handle.removeEventListener("pointermove",move);
-    handle.removeEventListener("pointerup",end);
-    handle.removeEventListener("pointercancel",end);
+    p.el.removeEventListener("pointermove",move);
+    p.el.removeEventListener("pointerup",end);
+    p.el.removeEventListener("pointercancel",end);
    };
-   handle.addEventListener("pointermove",move);
-   handle.addEventListener("pointerup",end);
-   handle.addEventListener("pointercancel",end);
+   p.el.addEventListener("pointermove",move);
+   p.el.addEventListener("pointerup",end);
+   p.el.addEventListener("pointercancel",end);
   });
  });
 })();
