@@ -550,3 +550,12 @@ body{overflow-x:hidden}
 @media(max-width:820px){
  .vinyl-drag-grip{top:4px;left:50%;font-size:8px}
 }
+
+
+/* Reliable grab-anywhere panel movement and accessible ASCII settings */
+.is-draggable{cursor:grab;touch-action:none;user-select:none}
+.is-draggable.is-dragging{z-index:100!important;cursor:grabbing!important;transition:none!important}
+.is-draggable .panel-heading{cursor:grab}
+.tweak-toggle{z-index:10000!important;pointer-events:auto!important}
+.tweak-panel{z-index:10001!important;pointer-events:auto!important}
+.ascii-butterfly{z-index:0!important;pointer-events:none!important}
