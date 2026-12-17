@@ -4,7 +4,9 @@ const SCOPES = "user-read-currently-playing user-read-playback-state user-modify
 
 let accessToken = localStorage.getItem("sp_token") || null;
 let isPlaying = false;
-let currentTrackId = null;\nlet currentAlbumId = null;\nlet currentMoodKey = null;
+let currentTrackId = null;
+let currentAlbumId = null;
+let currentMoodKey = null;
 let parsedLyrics = [];
 let currentProgressMs = 0;
 let trackDurationMs = 1;
