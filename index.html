@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Afterhours.exe — your little music room</title>
-  <meta name="theme-color" content="#75b9ed" />
+  <meta name="theme-color" content="#100e19" />
   <meta name="description" content="A quiet little listening room for your Spotify queue." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,9 +20,9 @@
     <div class="brand-pill"><span>afterhours.exe</span><small>your little corner of the internet</small></div>
 
     <div class="mode-switcher" aria-label="Choose your player">
-      <button class="mode-btn active" onclick="switchMode('vinyl', this)">VINYL</button>
-      <button class="mode-btn" onclick="switchMode('mp3', this)">MP3</button>
-      <button class="mode-btn" onclick="switchMode('wave', this)">WAVEFORM</button>
+      <button class="mode-btn active" title="Vinyl player" aria-label="Vinyl player" aria-pressed="true" onclick="switchMode('vinyl', this)"><span>◉</span></button>
+      <button class="mode-btn" title="MP3 player" aria-label="MP3 player" aria-pressed="false" onclick="switchMode('mp3', this)"><span>▣</span></button>
+      <button class="mode-btn" title="Waveform player" aria-label="Waveform player" aria-pressed="false" onclick="switchMode('wave', this)"><span>∿</span></button>
     </div>
 
     <div class="auth-actions">
@@ -32,7 +32,7 @@
   </header>
 
   <main class="stage">
-    <section class="player-deck xp-window" aria-label="Now playing"><div class="window-titlebar"><span><span class="window-icon">♫</span> now playing — the big stereo</span><span class="window-controls"><i>_</i><i>□</i><i>×</i></span></div><div class="player-inner">
+    <section class="player-deck" aria-label="Now playing"><div class="player-inner"><canvas class="ascii-butterfly" id="ascii-butterfly" aria-hidden="true"></canvas><div class="visual-stamp">AFTERHOURS FM <span>✳</span> LIVE TRANSMISSION</div>
       <!-- VIEW 1: SPINNING VINYL -->
       <div class="view-panel active" id="view-vinyl">
         <div class="vinyl-layout">
@@ -49,6 +49,7 @@
           </div>
 
           <div class="track-info">
+            <div class="track-kicker">NOW SPINNING <span>✦</span></div>
             <div class="track-title" id="v-title">Dreamscape FM</div>
             <div class="track-artist" id="v-artist">Connect Spotify to begin listening</div>
             <div class="progress-wrap">
@@ -152,7 +153,7 @@
     </aside>
   </main>
 
-<div class="desktop-note">✿ a tiny corner of the internet <span>•</span> made for listening</div><div class="taskbar"><span class="start-button">✿ start</span><span class="taskbar-tab">♫ afterhours.exe</span><span class="taskbar-clock" id="taskbar-clock">11:11 PM</span></div>
+<div class="desktop-note"><span>✳</span> SIGNAL FOUND <span>✳</span> STAY A LITTLE WHILE</div><div class="taskbar"><span class="taskbar-start">✿ afterhours</span><span class="taskbar-tab">♫ now_spinning.exe</span><span class="taskbar-clock" id="taskbar-clock">11:11 PM</span></div>
   <script src="app.js"></script>
 </body>
 </html>
