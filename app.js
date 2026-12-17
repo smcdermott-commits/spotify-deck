@@ -92,7 +92,11 @@ function drawAsciiButterfly(now) {
   const ctx=butterflyCtx;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,rect.width,rect.height);
   const root=getComputedStyle(document.documentElement);
   const colors=[root.getPropertyValue("--mood-a").trim()||"#dca5bb",root.getPropertyValue("--mood-b").trim()||"#b5c89a",root.getPropertyValue("--mood-c").trim()||"#9dc5c0"];
-  const layouts=[{x:.17,y:.22,s:.105,a:.78},{x:.83,y:.19,s:.095,a:.7},{x:.91,y:.72,s:.12,a:.7},{x:.12,y:.78,s:.10,a:.66},{x:.52,y:.08,s:.055,a:.55},{x:.52,y:.91,s:.06,a:.58}];
+  const layouts=[
+    {x:.08,y:.17,s:.17,a:.92},{x:.91,y:.16,s:.16,a:.88},{x:.08,y:.83,s:.18,a:.9},{x:.92,y:.82,s:.17,a:.9},
+    {x:.34,y:.08,s:.11,a:.7},{x:.68,y:.09,s:.12,a:.75},{x:.34,y:.91,s:.12,a:.72},{x:.68,y:.91,s:.12,a:.72},
+    {x:.5,y:.28,s:.075,a:.48},{x:.5,y:.73,s:.08,a:.52},{x:.22,y:.49,s:.08,a:.6},{x:.79,y:.49,s:.08,a:.6}
+  ];
   ctx.textAlign="center";ctx.textBaseline="middle";
   for(let n=0;n<layouts.length;n++){
     const l=layouts[n],scale=Math.min(rect.width,rect.height)*l.s;
@@ -294,6 +298,7 @@ async function syncPlayback() {
   const trackChanged = currentTrackId !== state.item.id;
 
   ["v-title", "m-title", "w-title"].forEach(id => document.getElementById(id).textContent = title);
+  const deckTitle=document.getElementById("deck-title"); if(deckTitle) deckTitle.textContent=title;
   ["v-artist", "m-artist", "w-artist"].forEach(id => document.getElementById(id).textContent = artist);
   if (trackChanged) {
     ["vinyl-art", "mp3-art", "wave-art"].forEach(id => document.getElementById(id).src = art);
@@ -311,7 +316,7 @@ async function syncPlayback() {
   document.getElementById("tonearm").classList.toggle("playing", isPlaying);
   document.getElementById("ascii-cat")?.classList.toggle("playing", isPlaying);
   document.getElementById("m-state").textContent = isPlaying ? "▶ PLAYING" : "⏸ PAUSED";
-  ["v-play", "w-play"].forEach(id => document.getElementById(id).textContent = isPlaying ? "⏸" : "▶");
+  ["v-play", "w-play", "deck-play"].forEach(id => {const el=document.getElementById(id);if(el)el.textContent=isPlaying?"⏸":"▶";});
 
   updateProgressUI();
 
@@ -327,6 +332,8 @@ function updateProgressUI() {
   const pct = Math.min(100, (currentProgressMs / trackDurationMs) * 100);
   ["v-fill", "m-fill", "w-fill"].forEach(id => document.getElementById(id).style.width = pct + "%");
   ["v-cur", "m-cur", "w-cur"].forEach(id => document.getElementById(id).textContent = formatTime(currentProgressMs));
+  const seek=document.getElementById("deck-seek"); if(seek&&!seek.matches(":active"))seek.value=String(Math.round(pct*10));
+  const deckTime=document.getElementById("deck-time"); if(deckTime)deckTime.textContent=formatTime(currentProgressMs)+" / "+formatTime(trackDurationMs);
   ["v-dur", "m-dur", "w-dur"].forEach(id => document.getElementById(id).textContent = formatTime(trackDurationMs));
   highlightActiveLyric();
 }
