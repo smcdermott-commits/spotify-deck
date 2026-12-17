@@ -215,6 +215,10 @@ async function syncPlayback() {
   ["v-title", "m-title", "w-title"].forEach(id => document.getElementById(id).textContent = title);
   ["v-artist", "m-artist", "w-artist"].forEach(id => document.getElementById(id).textContent = artist);
   ["vinyl-art", "mp3-art", "wave-art"].forEach(id => document.getElementById(id).src = art);
+  const sleeve = document.getElementById("vinyl-art");
+  sleeve.classList.remove("sleeve-swap");
+  void sleeve.offsetWidth;
+  sleeve.classList.add("sleeve-swap");
 
   document.getElementById("vinyl-disc").classList.toggle("playing", isPlaying);
   document.getElementById("tonearm").classList.toggle("playing", isPlaying);
