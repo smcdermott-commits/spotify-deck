@@ -491,3 +491,52 @@ fetchRecentlyPlayed();
 fetchQueue();
 })();
 setInterval(fetchQueue, 15000);
+
+/* ASCII Animals-inspired generative layer. Animal silhouettes are sampled as text sprites. */
+(()=>{
+ const canvas=document.getElementById("ascii-butterfly"),ctx=canvas?.getContext("2d");
+ if(!canvas||!ctx)return;
+ const defaults={density:12,speed:34,size:100,cell:10,opacity:68,sway:55,trails:28,depth:62,detail:4,glow:32,color:78,cats:3};
+ let settings={...defaults};try{settings={...settings,...JSON.parse(localStorage.getItem("ah-ascii-settings")||"{}")}}catch{}
+ const sprites=[
+ {name:"butterfly",art:[" .-._.-. ","(  / \\  )"," \\  |  / ","  \\ | /  ","   \\|/   ","    *    "]},
+ {name:"jellyfish",art:["  .----.  "," / .--. \\ ","| (    ) |"," \\ '--' / ","  | || |  "," .| || |. "]},
+ {name:"koi",art:["       ><(((º>","   ><(((º>   "," ><(((º>      "]},
+ {name:"moth",art:["  .     .  "," / \\___/ \\ ","(  (o) (o)  )"," \\   ^   / ","  '-----'  "]},
+ {name:"cat",art:[" /\_/\\ ","( o.o )"," > ^ < "]},
+ {name:"dragonfly",art:[" \\  |  / ","  \\ | /  ","---(o)---","  / | \\  "," /  |  \\ "]}
+ ];
+ let actors=[];
+ const palette=["#e9a9c8","#a9c9bb","#d9bd8e","#a9b7e4","#d7a4a0"];
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ function build(){actors=[];const n=settings.density;for(let i=0;i<n;i++){const type=i<settings.cats?"cat":sprites[Math.floor(rand(0,sprites.length-1))].name;actors.push({type,x:rand(-.05,1.05),y:rand(-.05,1.05),phase:rand(0,7),speed:rand(.45,1.5),scale:rand(.7,1.25),color:palette[i%palette.length]})}}
+ function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(d,0,0,d,0,0)}
+ function draw(t){const w=innerWidth,h=innerHeight;ctx.clearRect(0,0,w,h);const step=settings.cell,font=Math.max(6,step);
+  actors.forEach((a,i)=>{const drift=settings.speed/100*.000018*a.speed,sw=settings.sway/100;
+   a.x+=Math.sin(t*.00016+a.phase)*drift*.15;a.y+=Math.cos(t*.00013+a.phase)*drift*.1;
+   if(a.x<-.16)a.x=1.12;if(a.x>1.16)a.x=-.12;if(a.y<-.16)a.y=1.12;if(a.y>1.16)a.y=-.12;
+   const sprite=sprites.find(s=>s.name===a.type)||sprites[0],art=sprite.art;
+   const scale=settings.size/100*a.scale*(.72+settings.depth/250*(.5+a.y));
+   const x=a.x*w+Math.sin(t*.0005+a.phase)*sw*16,y=a.y*h+Math.cos(t*.0004+a.phase)*sw*12;
+   ctx.font=font+"px 'DM Mono',monospace";ctx.textAlign="center";ctx.textBaseline="middle";
+   ctx.shadowBlur=settings.glow/100*14;ctx.shadowColor=a.color;
+   ctx.fillStyle=a.color;ctx.globalAlpha=settings.opacity/100*(.58+settings.color/240);
+   art.forEach((line,row)=>{const wave=a.type==="cat"?Math.sin(t*.006+a.phase)*1.5:Math.sin(t*.002+a.phase+row*.6)*sw*1.5;
+    const chars=line.split("");chars.forEach((ch,col)=>{if(ch===" ")return;if(settings.detail<3&&Math.random()>.8)return;
+      ctx.globalAlpha=settings.opacity/100*(.48+settings.color/190)*(.75+.25*Math.sin(t*.002+i+row));
+      ctx.fillText(ch,x+(col-(line.length-1)/2)*font*.62*scale+wave,y+(row-(art.length-1)/2)*font*scale);
+    });
+   });
+   if(settings.trails>0){ctx.globalAlpha=settings.trails/500;ctx.fillText(a.type==="cat"?"·":"✧",x-18,y+22)}
+  });
+  ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(draw)
+ }
+ const panel=document.getElementById("tweak-panel"),wrap=document.getElementById("tweak-controls");
+ const defs=[["density","Density",4,24,1,12],["speed","Drift speed",0,100,1,34],["size","Animal size",35,180,1,100],["cell","Character size",6,18,1,10],["opacity","Opacity",10,100,1,68],["sway","Sway",0,100,1,55],["trails","Trail length",0,100,1,28],["depth","Depth variation",0,100,1,62],["detail","Detail",1,5,1,4],["glow","Glow",0,100,1,32],["color","Color intensity",0,100,1,78],["cats","Bopping cats",0,8,1,3]];
+ defs.forEach(([key,label,min,max,step])=>{const row=document.createElement("div");row.className="tweak-row";const lab=document.createElement("label");lab.textContent=label;lab.htmlFor="tweak-"+key;const out=document.createElement("output");out.id="out-"+key;out.textContent=settings[key];const input=document.createElement("input");input.type="range";input.id="tweak-"+key;input.min=min;input.max=max;input.step=step;input.value=settings[key];input.addEventListener("input",()=>{settings[key]=Number(input.value);out.textContent=input.value;localStorage.setItem("ah-ascii-settings",JSON.stringify(settings));if(key==="density"||key==="cats")build()});row.append(lab,out,input);wrap.append(row)});
+ document.getElementById("tweak-toggle").onclick=()=>panel.hidden=!panel.hidden;
+ document.getElementById("tweak-close").onclick=()=>panel.hidden=true;
+ document.getElementById("tweak-reset").onclick=()=>{settings={...defaults};localStorage.removeItem("ah-ascii-settings");wrap.querySelectorAll("input").forEach(el=>{el.value=settings[el.id.replace("tweak-","")];document.getElementById("out-"+el.id.replace("tweak-","")).textContent=el.value});build()};
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")panel.hidden=true});
+ build();resize();addEventListener("resize",resize);requestAnimationFrame(draw);
+})();
