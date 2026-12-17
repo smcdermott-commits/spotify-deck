@@ -125,22 +125,30 @@
     </div></section>
 
     <aside class="side-panel">
-      <div class="glass-card lyrics-box xp-window"><div class="window-titlebar small-titlebar"><span><span class="window-icon">♫</span> lyric_pad.txt</span><span class="window-controls"><i>_</i><i>□</i><i>×</i></span></div><div class="window-content"><div class="card-header"><span>WORDS TO THE SONG</span><span>♪ ♪ ♪</span></div>
-        <div class="lyrics-scroll" id="lyrics-container">
-          <div class="lyric-line active">Play a song on Spotify to load synced lyrics...</div>
-        </div>
-      </div></div>
-
-      <div class="glass-card queue-box xp-window"><div class="window-titlebar small-titlebar"><span><span class="window-icon">▤</span> recently_played.log</span><span class="window-controls"><i>_</i><i>□</i><i>×</i></span></div><div class="window-content"><div class="card-header"><span>YOU WERE LISTENING TO...</span><span>HISTORY</span></div>
-        <div class="queue-list" id="queue-list">
-          <div class="queue-item">
-            <div class="queue-meta">
-              <div class="q-title">Nothing queued yet</div>
-              <div class="q-artist">Your upcoming tracks will show up here</div>
-            </div>
+      <div class="side-tools"><span class="side-label">YOUR LISTENING DESKTOP</span><span class="live-indicator"><i></i> CONNECTED TO THE FREQUENCY</span></div>
+      <div class="side-content">
+        <section class="glass-card lyrics-box" aria-label="Synced lyrics">
+          <div class="panel-heading"><span>01 / LYRIC STREAM</span><span>✳ LIVE TEXT</span></div>
+          <div class="lyrics-scroll" id="lyrics-container">
+            <div class="lyric-line active">Play a song on Spotify to load synced lyrics...</div>
           </div>
-        </div></div>
+        </section>
+        <div class="right-stack">
+          <section class="glass-card queue-box next-box" aria-label="Up next">
+            <div class="panel-heading"><span>02 / NEXT UP</span><span>IN THE PIPELINE</span></div>
+            <div class="queue-list" id="next-up-list"><div class="empty-state">Your queue will show up here ♫</div></div>
+          </section>
+          <section class="glass-card queue-box history-box" aria-label="Recently played">
+            <div class="panel-heading"><span>03 / RECENTLY PLAYED</span><span>MEMORY BANK</span></div>
+            <div class="queue-list" id="queue-list">
+              <div class="queue-item"><div class="queue-meta"><div class="q-title">Nothing played yet</div><div class="q-artist">Your listening history appears here</div></div></div>
+            </div>
+          </section>
+        </div>
       </div>
+      <div class="ascii-cat-wrap"><pre class="ascii-cat" id="ascii-cat" aria-label="A little cat dancing to the music"> /\_/\\
+( o.o )
+ > ^ <</pre><span>THE BPM KITTY</span></div>
     </aside>
   </main>
 
