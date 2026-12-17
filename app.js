@@ -304,7 +304,7 @@ async function syncPlayback() {
     ["vinyl-art", "mp3-art", "wave-art"].forEach(id => document.getElementById(id).src = art);
   }
   if (albumChanged && currentAlbumId !== null) {
-    const sleeve = document.getElementById("vinyl-art");
+    const sleeve = document.querySelector(".album-sleeve");
     sleeve.classList.remove("sleeve-swap");
     void sleeve.offsetWidth;
     sleeve.classList.add("sleeve-swap");
