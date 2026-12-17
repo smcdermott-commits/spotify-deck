@@ -56,6 +56,15 @@
             </div>
           </div>
 
+          <div class="vinyl-transport">
+            <div class="transport-meta"><span id="deck-title">Dreamscape FM</span><span id="deck-time">0:00 / 0:00</span></div>
+            <input class="seek-slider" id="deck-seek" type="range" min="0" max="1000" value="0" aria-label="Seek through track" />
+            <div class="transport-buttons">
+              <button class="ctrl-btn" aria-label="Previous track" onclick="playerAction('previous')">⏮</button>
+              <button class="ctrl-btn ctrl-play" id="deck-play" aria-label="Play or pause" onclick="togglePlay()">▶</button>
+              <button class="ctrl-btn" aria-label="Next track" onclick="playerAction('next')">⏭</button>
+            </div>
+          </div>
           <div class="track-info">
             <div class="track-kicker">NOW SPINNING <span>✦</span></div>
             <div class="track-title" id="v-title">Dreamscape FM</div>
