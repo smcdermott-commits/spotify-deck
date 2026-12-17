@@ -47,7 +47,8 @@
     <section class="player-deck" aria-label="Now playing"><div class="player-inner">
       <!-- VIEW 1: SPINNING VINYL -->
       <div class="view-panel active" id="view-vinyl">
-        <div class="vinyl-layout">
+        <div class="vinyl-layout" data-drag-panel="vinyl">
+          <button class="drag-grip vinyl-drag-grip" type="button" aria-label="Drag vinyl player" title="Drag to move">⠿ MOVE</button>
           <div class="album-sleeve"><img id="vinyl-art" src="https://placehold.co" alt="Current album artwork" /></div>
           <div class="turntable-wrap">
             <div class="vinyl-disc" id="vinyl-disc">
