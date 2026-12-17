@@ -20,9 +20,15 @@
     <div class="brand-pill"><span>afterhours.exe</span><small>your little corner of the internet</small></div>
 
     <div class="mode-switcher" aria-label="Choose your player">
-      <button class="mode-btn active" title="Vinyl player" aria-label="Vinyl player" aria-pressed="true" onclick="switchMode('vinyl', this)"><span>◉</span></button>
-      <button class="mode-btn" title="MP3 player" aria-label="MP3 player" aria-pressed="false" onclick="switchMode('mp3', this)"><span>▣</span></button>
-      <button class="mode-btn" title="Waveform player" aria-label="Waveform player" aria-pressed="false" onclick="switchMode('wave', this)"><span>∿</span></button>
+      <button class="mode-btn active" title="Vinyl player" aria-label="Vinyl player" aria-pressed="true" onclick="switchMode('vinyl', this)">
+        <svg class="mode-icon icon-vinyl" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25.5"/><circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="10"/><circle cx="32" cy="32" r="2.7" class="icon-fill"/></svg>
+      </button>
+      <button class="mode-btn" title="MP3 player" aria-label="MP3 player" aria-pressed="false" onclick="switchMode('mp3', this)">
+        <svg class="mode-icon icon-mp3" viewBox="0 0 64 64" aria-hidden="true"><path d="M15 5 Q13 6 13 10 L14 53 Q14 58 19 58 L45 57 Q50 57 50 53 L49 10 Q49 6 45 6 Z"/><path d="M19 14 Q31 12 44 14 L44 34 Q32 36 19 34 Z"/><path d="M21 42 Q31 40 42 42"/><path d="M23 49 l-4 -3 4 -3 M29 46 l4 -3 4 3 M40 43 l4 3 -4 3"/></svg>
+      </button>
+      <button class="mode-btn" title="Waveform player" aria-label="Waveform player" aria-pressed="false" onclick="switchMode('wave', this)">
+        <svg class="mode-icon icon-wave" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 33 C10 33 10 31 14 31 S18 46 22 46 S27 13 32 13 S37 51 42 51 S47 23 51 23 S55 33 60 33"/></svg>
+      </button>
     </div>
 
     <div class="auth-actions">
