@@ -508,3 +508,7 @@ body{overflow-x:hidden}
  .album-sleeve{width:min(43vw,180px)!important;left:0!important;top:43%!important}
  .vinyl-transport{width:96%;padding:8px}
 }
+
+.seek-slider::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--mood-a) 0%,var(--mood-b) var(--seek-pct,0%),#514b59 var(--seek-pct,0%),#514b59 100%)}
+@media(min-width:821px){.track-info{display:none!important}}
+@media(max-width:820px){.track-info{display:none!important}}
