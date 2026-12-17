@@ -536,3 +536,17 @@ body{overflow-x:hidden}
  box-shadow:0 0 0 5px rgba(16,14,25,.78),0 2px 12px #0009;
 }
 .vinyl-disc .spindle{z-index:5}
+
+
+/* Drag handles and persistent free positioning */
+.is-draggable{will-change:translate}
+.is-draggable.is-dragging{z-index:20!important;transition:none!important;cursor:grabbing!important;user-select:none}
+.drag-grip{position:absolute;z-index:25;top:10px;left:50%;transform:translateX(-50%);padding:5px 9px;border:1px solid #ffffff35;border-radius:7px;background:rgba(24,20,31,.76);color:#e9dce8;font:9px 'DM Mono',monospace;letter-spacing:.1em;opacity:.42;cursor:grab;touch-action:none;backdrop-filter:blur(8px);transition:opacity .2s}
+.drag-grip:hover,.is-draggable.is-dragging .drag-grip{opacity:.95}
+.drag-handle{cursor:grab;touch-action:none;user-select:none}
+.drag-handle:active{cursor:grabbing}
+.panel-heading{touch-action:none}
+.vinyl-layout{touch-action:pan-y}
+@media(max-width:820px){
+ .vinyl-drag-grip{top:4px;left:50%;font-size:8px}
+}
