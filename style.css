@@ -45,13 +45,13 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 .tonearm-rod{width:5px;height:88%;margin:14px auto 0;border-radius:3px;background:linear-gradient(90deg,#51445d,#f7eefa,#65536e)}
 .tonearm-head{width:18px;height:24px;margin:-4px auto 0;background:var(--lime);border:2px solid #19121f;border-radius:2px;transform:rotate(18deg);box-shadow:0 0 8px rgba(185,255,99,.45)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.track-info{width:min(92%,720px);min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,1.05fr) auto;grid-template-rows:auto auto;column-gap:18px;row-gap:5px;align-items:center;padding:8px 13px;background:rgba(20,15,30,.76);border:1px solid rgba(183,125,204,.35);box-shadow:0 0 18px rgba(255,79,200,.08),inset 0 0 15px rgba(0,0,0,.25);backdrop-filter:blur(8px)}
+.track-info{width:min(92%,720px);min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,1.05fr) auto;grid-template-rows:auto auto auto;column-gap:18px;row-gap:4px;align-items:center;padding:8px 13px;background:rgba(20,15,30,.76);border:1px solid rgba(183,125,204,.35);box-shadow:0 0 18px rgba(255,79,200,.08),inset 0 0 15px rgba(0,0,0,.25);backdrop-filter:blur(8px)}
 .track-kicker{grid-column:1/-1;color:var(--lime);font:12px var(--pixel);letter-spacing:.14em}
 .track-kicker span{color:var(--pink);padding-left:5px}
-.track-title{color:#fff4ff;font:700 clamp(18px,2vw,27px)/1.05 var(--ui);letter-spacing:-.04em;overflow-wrap:anywhere}
-.track-artist{color:var(--pink2);font:11px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.track-info .progress-wrap{grid-column:2;grid-row:2;margin:0;width:100%}
-.track-info .controls{grid-column:3;grid-row:2;margin:0;gap:6px}
+.track-title{grid-column:1;grid-row:2;color:#fff4ff;font:700 clamp(18px,2vw,27px)/1.05 var(--ui);letter-spacing:-.04em;overflow-wrap:anywhere}
+.track-artist{grid-column:1;grid-row:3;color:var(--pink2);font:11px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track-info .progress-wrap{grid-column:2;grid-row:2/4;align-self:center;margin:0;width:100%}
+.track-info .controls{grid-column:3;grid-row:2/4;margin:0;gap:6px}
 .progress-wrap{width:100%;margin-top:8px}.progress-bar{width:100%;height:5px;margin-bottom:6px;background:#08070d;border:1px solid #51415d;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--teal),var(--pink));box-shadow:0 0 9px var(--pink);transition:width .5s linear}
 .time-row{display:flex;justify-content:space-between;color:#a99bbd;font:9px var(--mono)}
 .controls{display:flex;align-items:center;gap:9px;margin-top:8px}
