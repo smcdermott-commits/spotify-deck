@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Afterhours.exe — your little music room</title>
+  <title>Afterhours</title>
   <meta name="theme-color" content="#100e19" />
-  <meta name="description" content="A quiet little listening room for your Spotify queue." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet" />
@@ -18,7 +17,7 @@
   <canvas class="ascii-butterfly" id="ascii-butterfly" aria-hidden="true"></canvas>
 
   <header class="top-bar">
-    <div class="brand-pill"><span>afterhours.exe</span><small>your little corner of the internet</small></div>
+    <div class="brand-pill"><span>afterhours</span></div>
 
     <div class="mode-switcher" aria-label="Choose your player">
       <button class="mode-btn active" title="Vinyl player" aria-label="Vinyl player" aria-pressed="true" onclick="switchMode('vinyl', this)">
@@ -39,7 +38,7 @@
   </header>
 
   <main class="stage">
-    <section class="player-deck" aria-label="Now playing"><div class="player-inner"><div class="visual-stamp">AFTERHOURS FM <span>✳</span> LIVE TRANSMISSION</div>
+    <section class="player-deck" aria-label="Now playing"><div class="player-inner">
       <!-- VIEW 1: SPINNING VINYL -->
       <div class="view-panel active" id="view-vinyl">
         <div class="vinyl-layout">
@@ -143,7 +142,7 @@
     </div></section>
 
     <aside class="side-panel">
-      <div class="side-tools"><span class="side-label">YOUR LISTENING DESKTOP</span><span class="live-indicator"><i></i> CONNECTED TO THE FREQUENCY</span></div>
+      
       <div class="side-content">
         <section class="glass-card lyrics-box" aria-label="Synced lyrics">
           <div class="panel-heading"><span>01 / LYRIC STREAM</span><span>✳ LIVE TEXT</span></div>
@@ -170,7 +169,7 @@
     </aside>
   </main>
 
-<div class="desktop-note"><span>✳</span> SIGNAL FOUND <span>✳</span> STAY A LITTLE WHILE</div><div class="taskbar"><span class="taskbar-start">✿ afterhours</span><span class="taskbar-tab">♫ now_spinning.exe</span><span class="taskbar-clock" id="taskbar-clock">11:11 PM</span></div>
+
   <script src="app.js"></script>
 </body>
 </html>
