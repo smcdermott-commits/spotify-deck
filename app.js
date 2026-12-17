@@ -301,7 +301,7 @@ async function syncPlayback() {
   const deckTitle=document.getElementById("deck-title"); if(deckTitle) deckTitle.textContent=title;
   ["v-artist", "m-artist", "w-artist"].forEach(id => document.getElementById(id).textContent = artist);
   if (trackChanged) {
-    ["vinyl-art", "mp3-art", "wave-art"].forEach(id => document.getElementById(id).src = art);
+    ["vinyl-art", "vinyl-label", "mp3-art", "wave-art"].forEach(id => { const el=document.getElementById(id); if(el) el.src=art; });
   }
   if (albumChanged && currentAlbumId !== null) {
     const sleeve = document.querySelector(".album-sleeve");
