@@ -4,7 +4,7 @@ const SCOPES = "user-read-currently-playing user-read-playback-state user-modify
 
 let accessToken = localStorage.getItem("sp_token") || null;
 let isPlaying = false;
-let currentTrackId = null;
+let currentTrackId = null;\nlet currentAlbumId = null;\nlet currentMoodKey = null;
 let parsedLyrics = [];
 let currentProgressMs = 0;
 let trackDurationMs = 1;
@@ -40,64 +40,89 @@ setInterval(() => {
 }, 130);
 
 
-// ================= ASCII BUTTERFLY GENERATIVE ART =================
+// ================= DETAILED GENERATIVE ASCII BUTTERFLY =================
 const butterflyCanvas = document.getElementById("ascii-butterfly");
 const butterflyCtx = butterflyCanvas?.getContext("2d");
-const asciiGlyphs = ["0","1","*","+","x","·",":",";","░","▒","<",">","/","\\","✳"];
-const asciiParticles = [];
-for (let i = 0; i < 760; i++) {
-  const side = Math.random() < 0.5 ? -1 : 1;
-  const lower = Math.random() < 0.34;
-  const cx = side * (lower ? 0.24 : 0.29);
-  const cy = lower ? 0.18 : -0.09;
-  const rx = lower ? 0.22 : 0.29;
-  const ry = lower ? 0.23 : 0.28;
-  const angle = Math.random() * Math.PI * 2;
-  const radius = Math.sqrt(Math.random());
-  asciiParticles.push({
-    x: cx + Math.cos(angle) * rx * radius,
-    y: cy + Math.sin(angle) * ry * radius,
-    glyph: asciiGlyphs[Math.floor(Math.random() * asciiGlyphs.length)],
-    phase: Math.random() * Math.PI * 2,
-    size: 8 + Math.random() * 4,
-    hue: Math.random()
-  });
+const asciiGlyphs = " .,:;+=*ox%#@&░▒▓";
+let butterflyCells = [];
+function makeButterflyCells() {
+  // A smooth parametric butterfly outline, rasterized into a dense character field.
+  const points = [];
+  for (let i = 0; i <= 900; i++) {
+    const t = (i / 900) * Math.PI * 12;
+    const r = Math.exp(Math.cos(t)) - 2 * Math.cos(4 * t) + Math.pow(Math.sin(t / 12), 5);
+    points.push({x: Math.sin(t) * r, y: Math.cos(t) * r});
+  }
+  const inside = (x,y) => {
+    let hit = false;
+    for (let i=0,j=points.length-1;i<points.length;j=i++) {
+      const a=points[i],b=points[j];
+      if (((a.y>y)!==(b.y>y)) && x < (b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x) hit=!hit;
+    }
+    return hit;
+  };
+  const cells=[];
+  for(let y=-1.42;y<=1.42;y+=.075){
+    for(let x=-1.65;x<=1.65;x+=.052){
+      if(inside(x*1.02,y*1.02)){
+        const wing=Math.abs(x);
+        const edge=Math.min(1,Math.max(0,(1.5-Math.abs(y))/1.5));
+        cells.push({x,y,wing,edge,seed:Math.random(),glyph:asciiGlyphs[Math.floor(Math.random()*asciiGlyphs.length)]});
+      }
+    }
+  }
+  butterflyCells=cells;
 }
+makeButterflyCells();
+let artFrame=0;
 function drawAsciiButterfly(now) {
-  if (!butterflyCanvas || !butterflyCtx) return;
-  const rect = butterflyCanvas.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  if (butterflyCanvas.width !== Math.round(rect.width * dpr) || butterflyCanvas.height !== Math.round(rect.height * dpr)) {
-    butterflyCanvas.width = Math.round(rect.width * dpr);
-    butterflyCanvas.height = Math.round(rect.height * dpr);
+  if(!butterflyCanvas||!butterflyCtx)return;
+  const rect=butterflyCanvas.getBoundingClientRect();
+  if(!rect.width||!rect.height){requestAnimationFrame(drawAsciiButterfly);return;}
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  if(butterflyCanvas.width!==Math.round(rect.width*dpr)||butterflyCanvas.height!==Math.round(rect.height*dpr)){
+    butterflyCanvas.width=Math.round(rect.width*dpr);butterflyCanvas.height=Math.round(rect.height*dpr);
   }
-  const ctx = butterflyCtx;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, rect.width, rect.height);
-  const beat = isPlaying ? 1 : 0.35;
-  const flutter = 1 + Math.sin(now * 0.0022) * 0.035 * beat;
-  const centerX = rect.width * 0.5;
-  const centerY = rect.height * 0.48;
-  ctx.textAlign = "center";
-  for (const p of asciiParticles) {
-    const pulse = Math.sin(now * 0.002 + p.phase) * 0.012 * beat;
-    const x = centerX + p.x * rect.width * flutter + pulse * rect.width;
-    const y = centerY + p.y * rect.height + Math.sin(now * 0.0015 + p.phase) * 2.2;
-    const pink = p.hue > 0.38;
-    ctx.globalAlpha = 0.28 + (Math.sin(now * 0.0028 + p.phase) + 1) * 0.22;
-    ctx.fillStyle = pink ? (p.hue > 0.8 ? "#ffb0e8" : "#ff54c9") : "#a7ff72";
-    ctx.font = `${p.size}px "DM Mono", monospace`;
-    ctx.fillText(p.glyph, x, y);
+  const ctx=butterflyCtx;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,rect.width,rect.height);
+  const scale=Math.min(rect.width*.205,rect.height*.34);
+  const cx=rect.width*.51,cy=rect.height*.49;
+  const pulse=isPlaying?1:0.38;
+  const breathe=1+Math.sin(now*.00075)*.018*pulse;
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  for(const p of butterflyCells){
+    const flutter=Math.sin(now*.0011+p.wing*3+p.seed*5)*.018*pulse;
+    const x=cx+p.x*scale*breathe;
+    const y=cy+p.y*scale*(1+flutter);
+    const shimmer=(Math.sin(now*.0018+p.seed*14+p.wing*5)+1)*.5;
+    const body=Math.abs(p.x)<.11;
+    const vein=Math.abs(Math.abs(p.x)-(.32+Math.abs(p.y)*.23))<.025;
+    ctx.globalAlpha=.38+shimmer*.48;
+    if(body)ctx.fillStyle="#e9dfc8";
+    else if(vein)ctx.fillStyle="var(--mood-c)";
+    else if(p.wing>.9)ctx.fillStyle=shimmer>.7?"var(--mood-b)":"var(--mood-a)";
+    else ctx.fillStyle=shimmer>.55?"var(--mood-a)":"var(--mood-c)";
+    // Canvas does not resolve CSS variables in fillStyle; use the active palette below.
+    const palette=getComputedStyle(document.documentElement);
+    const colors=[palette.getPropertyValue("--mood-a").trim()||"#dca5bb",palette.getPropertyValue("--mood-b").trim()||"#b5c89a",palette.getPropertyValue("--mood-c").trim()||"#9dc5c0"];
+    ctx.fillStyle=body?"#e9dfc8":vein?colors[2]:(p.wing>.9?(shimmer>.7?colors[1]:colors[0]):(shimmer>.55?colors[0]:colors[2]));
+    const fontSize=Math.max(5,Math.min(10,scale*.035));
+    ctx.font=fontSize+"px 'DM Mono',monospace";
+    const glyph=p.glyph===" "?(shimmer>.92?"·":" "):p.glyph;
+    ctx.fillText(glyph,x,y);
   }
-  ctx.globalAlpha = 0.8;
-  ctx.fillStyle = "#b8ff72";
-  ctx.font = 'bold 13px "DM Mono", monospace';
-  ctx.fillText("│", centerX, centerY + rect.height * 0.27);
-  ctx.globalAlpha = 1;
+  // Fine drifting dust around the silhouette.
+  for(let i=0;i<42;i++){
+    const a=i*2.399+now*.00008,r=scale*(1.12+(i%7)*.055);
+    ctx.globalAlpha=.12+.18*Math.sin(now*.001+i);
+    ctx.fillStyle=i%2?"#e9dfc8":"#c9b7d0";
+    ctx.font="8px 'DM Mono',monospace";ctx.fillText(i%3?"·":"✧",cx+Math.cos(a)*r,cy+Math.sin(a)*r);
+  }
+  ctx.globalAlpha=1;
   requestAnimationFrame(drawAsciiButterfly);
 }
-if (butterflyCtx) requestAnimationFrame(drawAsciiButterfly);
-\n// Format Switcher
+if(butterflyCtx)requestAnimationFrame(drawAsciiButterfly);
+
+// Format Switcher
 const modes = ["vinyl", "mp3", "wave"];
 let modeIdx = 0;
 
@@ -196,6 +221,44 @@ async function spotifyFetch(endpoint, method = "GET") {
   return res.json().catch(() => null);
 }
 
+// Pick a gentle palette from Spotify artist metadata, with a stable fallback.
+async function setMoodFromTrack(track) {
+  let genres=[];
+  try {
+    const artistId=track.artists?.[0]?.id;
+    if(artistId){
+      const artist=await spotifyFetch("/artists/"+artistId);
+      genres=artist?.genres||[];
+    }
+  } catch {}
+  const text=(genres.join(" ")+" "+track.name+" "+track.artists.map(a=>a.name).join(" ")).toLowerCase();
+  const palettes=[
+    {key:"warm",a:"#e5a9a0",b:"#d2c58f",c:"#a9c8b9"},
+    {key:"dream",a:"#c6acd9",b:"#b9c9ad",c:"#a8c7d2"},
+    {key:"blue",a:"#9dbbd5",b:"#c8c5a0",c:"#a5c9c5"},
+    {key:"rose",a:"#e5a6bd",b:"#c4c99a",c:"#b4b0d2"},
+    {key:"earth",a:"#d0ad88",b:"#b9c39a",c:"#a4c4b5"},
+    {key:"night",a:"#b4a6d2",b:"#a9c8c1",c:"#d3a9b9"}
+  ];
+  let idx;
+  if(/ambient|dream|shoegaze|indie folk|folk|acoustic|singer/.test(text))idx=1;
+  else if(/jazz|blues|soul|r&b|classical/.test(text))idx=2;
+  else if(/rock|metal|punk|hardcore/.test(text))idx=4;
+  else if(/pop|dance|disco|funk|electro/.test(text))idx=3;
+  else if(/hip hop|rap|trap/.test(text))idx=5;
+  else {
+    let hash=0;for(const ch of (track.id||track.name))hash=(hash*31+ch.charCodeAt(0))|0;
+    idx=Math.abs(hash)%palettes.length;
+  }
+  const p=palettes[idx];
+  if(currentMoodKey===p.key)return;
+  currentMoodKey=p.key;
+  const root=document.documentElement;
+  root.style.setProperty("--mood-a",p.a);root.style.setProperty("--mood-b",p.b);root.style.setProperty("--mood-c",p.c);
+  root.style.setProperty("--pink",p.a);root.style.setProperty("--lime",p.b);root.style.setProperty("--teal",p.c);
+  document.body.dataset.mood=p.key;
+}
+
 async function syncPlayback() {
   if (!accessToken) return;
   document.getElementById("auth-btn").textContent = "● Live";
@@ -211,14 +274,23 @@ async function syncPlayback() {
   const title = state.item.name;
   const artist = state.item.artists.map(a => a.name).join(", ");
   const art = state.item.album.images[0]?.url || "";
+  const albumId = state.item.album.id;
+  const albumChanged = currentAlbumId !== albumId;
+  const trackChanged = currentTrackId !== state.item.id;
 
   ["v-title", "m-title", "w-title"].forEach(id => document.getElementById(id).textContent = title);
   ["v-artist", "m-artist", "w-artist"].forEach(id => document.getElementById(id).textContent = artist);
-  ["vinyl-art", "mp3-art", "wave-art"].forEach(id => document.getElementById(id).src = art);
-  const sleeve = document.getElementById("vinyl-art");
-  sleeve.classList.remove("sleeve-swap");
-  void sleeve.offsetWidth;
-  sleeve.classList.add("sleeve-swap");
+  if (trackChanged) {
+    ["vinyl-art", "mp3-art", "wave-art"].forEach(id => document.getElementById(id).src = art);
+  }
+  if (albumChanged && currentAlbumId !== null) {
+    const sleeve = document.getElementById("vinyl-art");
+    sleeve.classList.remove("sleeve-swap");
+    void sleeve.offsetWidth;
+    sleeve.classList.add("sleeve-swap");
+  }
+  currentAlbumId = albumId;
+  if (trackChanged) setMoodFromTrack(state.item);
 
   document.getElementById("vinyl-disc").classList.toggle("playing", isPlaying);
   document.getElementById("tonearm").classList.toggle("playing", isPlaying);
