@@ -33,8 +33,8 @@ setInterval(() => {
     }
     const wave1 = Math.sin(i * 0.45 + wavePhase) * 28;
     const wave2 = Math.cos(i * 0.25 - wavePhase * 1.3) * 22;
-    const randomBounce = Math.random() * 18;
-    const height = Math.max(12, Math.min(96, 42 + wave1 + wave2 + randomBounce));
+    const softPulse = Math.sin(wavePhase * 0.55 + i * 0.22) * 9;
+    const height = Math.max(14, Math.min(82, 36 + wave1 * 0.42 + wave2 * 0.35 + softPulse));
     bar.style.height = height + "%";
   });
 }, 130);
@@ -88,6 +88,8 @@ function drawAsciiButterfly(now) {
   const cx=rect.width*.51,cy=rect.height*.49;
   const pulse=isPlaying?1:0.38;
   const breathe=1+Math.sin(now*.00075)*.018*pulse;
+  const palette=getComputedStyle(document.documentElement);
+  const colors=[palette.getPropertyValue("--mood-a").trim()||"#dca5bb",palette.getPropertyValue("--mood-b").trim()||"#b5c89a",palette.getPropertyValue("--mood-c").trim()||"#9dc5c0"];
   ctx.textAlign="center";ctx.textBaseline="middle";
   for(const p of butterflyCells){
     const flutter=Math.sin(now*.0011+p.wing*3+p.seed*5)*.018*pulse;
@@ -97,13 +99,6 @@ function drawAsciiButterfly(now) {
     const body=Math.abs(p.x)<.11;
     const vein=Math.abs(Math.abs(p.x)-(.32+Math.abs(p.y)*.23))<.025;
     ctx.globalAlpha=.38+shimmer*.48;
-    if(body)ctx.fillStyle="#e9dfc8";
-    else if(vein)ctx.fillStyle="var(--mood-c)";
-    else if(p.wing>.9)ctx.fillStyle=shimmer>.7?"var(--mood-b)":"var(--mood-a)";
-    else ctx.fillStyle=shimmer>.55?"var(--mood-a)":"var(--mood-c)";
-    // Canvas does not resolve CSS variables in fillStyle; use the active palette below.
-    const palette=getComputedStyle(document.documentElement);
-    const colors=[palette.getPropertyValue("--mood-a").trim()||"#dca5bb",palette.getPropertyValue("--mood-b").trim()||"#b5c89a",palette.getPropertyValue("--mood-c").trim()||"#9dc5c0"];
     ctx.fillStyle=body?"#e9dfc8":vein?colors[2]:(p.wing>.9?(shimmer>.7?colors[1]:colors[0]):(shimmer>.55?colors[0]:colors[2]));
     const fontSize=Math.max(5,Math.min(10,scale*.035));
     ctx.font=fontSize+"px 'DM Mono',monospace";
