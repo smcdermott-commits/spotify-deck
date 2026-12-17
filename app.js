@@ -280,7 +280,7 @@ async function setMoodFromTrack(track) {
 
 async function syncPlayback() {
   if (!accessToken) return;
-  document.getElementById("auth-btn").textContent = "● Live";
+  document.getElementById("auth-btn").style.display = "none";
   document.getElementById("logout-btn").style.display = "inline-block";
 
   const state = await spotifyFetch("/me/player/currently-playing");
