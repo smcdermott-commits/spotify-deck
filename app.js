@@ -458,6 +458,23 @@ function highlightActiveLyric() {
   }
 }
 
+const deckSeek=document.getElementById("deck-seek");
+if(deckSeek){
+  deckSeek.addEventListener("input",()=>{
+    const pct=Number(deckSeek.value)/10;
+    deckSeek.style.setProperty("--seek-pct",pct+"%");
+    const t=document.getElementById("deck-time");
+    if(t)t.textContent=formatTime(trackDurationMs*pct/100)+" / "+formatTime(trackDurationMs);
+  });
+  deckSeek.addEventListener("change",async()=>{
+    const position=Math.round((Number(deckSeek.value)/1000)*trackDurationMs);
+    if(accessToken){
+      const response=await fetch("https://api.spotify.com/v1/me/player/seek?position_ms="+position,{method:"PUT",headers:{Authorization:"Bearer "+accessToken}});
+      if(response.ok){currentProgressMs=position;updateProgressUI();}
+    }
+  });
+}
+
 setInterval(() => {
   if (isPlaying) {
     currentProgressMs += 500;
