@@ -332,7 +332,7 @@ function updateProgressUI() {
   const pct = Math.min(100, (currentProgressMs / trackDurationMs) * 100);
   ["v-fill", "m-fill", "w-fill"].forEach(id => document.getElementById(id).style.width = pct + "%");
   ["v-cur", "m-cur", "w-cur"].forEach(id => document.getElementById(id).textContent = formatTime(currentProgressMs));
-  const seek=document.getElementById("deck-seek"); if(seek&&!seek.matches(":active"))seek.value=String(Math.round(pct*10));
+  const seek=document.getElementById("deck-seek"); if(seek&&!seek.matches(":active")){seek.value=String(Math.round(pct*10));seek.style.setProperty("--seek-pct",pct+"%");}
   const deckTime=document.getElementById("deck-time"); if(deckTime)deckTime.textContent=formatTime(currentProgressMs)+" / "+formatTime(trackDurationMs);
   ["v-dur", "m-dur", "w-dur"].forEach(id => document.getElementById(id).textContent = formatTime(trackDurationMs));
   highlightActiveLyric();
