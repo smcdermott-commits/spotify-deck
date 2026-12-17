@@ -90,36 +90,31 @@ function drawAsciiButterfly(now) {
     butterflyCanvas.width=Math.round(rect.width*dpr);butterflyCanvas.height=Math.round(rect.height*dpr);
   }
   const ctx=butterflyCtx;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,rect.width,rect.height);
-  const scale=Math.min(rect.width*.205,rect.height*.34);
-  const cx=rect.width*.51,cy=rect.height*.49;
-  const pulse=isPlaying?1:0.38;
-  const breathe=1+Math.sin(now*.00075)*.018*pulse;
-  const palette=getComputedStyle(document.documentElement);
-  const colors=[palette.getPropertyValue("--mood-a").trim()||"#dca5bb",palette.getPropertyValue("--mood-b").trim()||"#b5c89a",palette.getPropertyValue("--mood-c").trim()||"#9dc5c0"];
+  const root=getComputedStyle(document.documentElement);
+  const colors=[root.getPropertyValue("--mood-a").trim()||"#dca5bb",root.getPropertyValue("--mood-b").trim()||"#b5c89a",root.getPropertyValue("--mood-c").trim()||"#9dc5c0"];
+  const layouts=[{x:.17,y:.22,s:.105,a:.78},{x:.83,y:.19,s:.095,a:.7},{x:.91,y:.72,s:.12,a:.7},{x:.12,y:.78,s:.10,a:.66},{x:.52,y:.08,s:.055,a:.55},{x:.52,y:.91,s:.06,a:.58}];
   ctx.textAlign="center";ctx.textBaseline="middle";
-  for(const p of butterflyCells){
-    const flutter=Math.sin(now*.0011+p.wing*3+p.seed*5)*.018*pulse;
-    const x=cx+p.x*scale*breathe;
-    const y=cy+p.y*scale*(1+flutter);
-    const shimmer=(Math.sin(now*.0018+p.seed*14+p.wing*5)+1)*.5;
-    const body=Math.abs(p.x)<.11;
-    const vein=Math.abs(Math.abs(p.x)-(.32+Math.abs(p.y)*.23))<.025;
-    ctx.globalAlpha=.38+shimmer*.48;
-    ctx.fillStyle=body?"#e9dfc8":vein?colors[2]:(p.wing>.9?(shimmer>.7?colors[1]:colors[0]):(shimmer>.55?colors[0]:colors[2]));
-    const fontSize=Math.max(5,Math.min(10,scale*.035));
-    ctx.font=fontSize+"px 'DM Mono',monospace";
-    const glyph=p.glyph===" "?(shimmer>.92?"·":" "):p.glyph;
-    ctx.fillText(glyph,x,y);
+  for(let n=0;n<layouts.length;n++){
+    const l=layouts[n],scale=Math.min(rect.width,rect.height)*l.s;
+    const cx=rect.width*l.x+Math.sin(now*.00018+n*2)*12,cy=rect.height*l.y+Math.cos(now*.0002+n*1.7)*9;
+    const pulse=isPlaying?1:.4,breathe=1+Math.sin(now*.00075+n)*.025*pulse;
+    for(const p of butterflyCells){
+      const flutter=Math.sin(now*.0011+p.wing*3+p.seed*5+n)*.025*pulse;
+      const x=cx+p.x*scale*breathe,y=cy+p.y*scale*(1+flutter);
+      const shimmer=(Math.sin(now*.0018+p.seed*14+p.wing*5+n)+1)*.5;
+      const body=Math.abs(p.x)<.11,vein=Math.abs(Math.abs(p.x)-(.32+Math.abs(p.y)*.23))<.025;
+      ctx.globalAlpha=l.a*(.22+shimmer*.42);
+      ctx.fillStyle=body?"#e9dfc8":vein?colors[2]:(p.wing>.9?(shimmer>.7?colors[1]:colors[0]):(shimmer>.55?colors[0]:colors[2]));
+      ctx.font=Math.max(5,Math.min(10,scale*.035))+"px 'DM Mono',monospace";
+      ctx.fillText(p.glyph===" "?(shimmer>.92?"·":" "):p.glyph,x,y);
+    }
+    for(let i=0;i<12;i++){
+      const a=i*2.399+now*.00008+n,r=scale*(1.12+(i%5)*.11);
+      ctx.globalAlpha=.12+.14*Math.sin(now*.001+i+n);ctx.fillStyle=i%2?colors[0]:colors[2];
+      ctx.font="9px 'DM Mono',monospace";ctx.fillText(i%3?"·":"✧",cx+Math.cos(a)*r,cy+Math.sin(a)*r);
+    }
   }
-  // Fine drifting dust around the silhouette.
-  for(let i=0;i<42;i++){
-    const a=i*2.399+now*.00008,r=scale*(1.12+(i%7)*.055);
-    ctx.globalAlpha=.12+.18*Math.sin(now*.001+i);
-    ctx.fillStyle=i%2?"#e9dfc8":"#c9b7d0";
-    ctx.font="8px 'DM Mono',monospace";ctx.fillText(i%3?"·":"✧",cx+Math.cos(a)*r,cy+Math.sin(a)*r);
-  }
-  ctx.globalAlpha=1;
-  requestAnimationFrame(drawAsciiButterfly);
+  ctx.globalAlpha=1;requestAnimationFrame(drawAsciiButterfly);
 }
 if(butterflyCtx)requestAnimationFrame(drawAsciiButterfly);
 
