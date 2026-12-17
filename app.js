@@ -39,7 +39,65 @@ setInterval(() => {
   });
 }, 130);
 
-// Format Switcher
+
+// ================= ASCII BUTTERFLY GENERATIVE ART =================
+const butterflyCanvas = document.getElementById("ascii-butterfly");
+const butterflyCtx = butterflyCanvas?.getContext("2d");
+const asciiGlyphs = ["0","1","*","+","x","·",":",";","░","▒","<",">","/","\\","✳"];
+const asciiParticles = [];
+for (let i = 0; i < 760; i++) {
+  const side = Math.random() < 0.5 ? -1 : 1;
+  const lower = Math.random() < 0.34;
+  const cx = side * (lower ? 0.24 : 0.29);
+  const cy = lower ? 0.18 : -0.09;
+  const rx = lower ? 0.22 : 0.29;
+  const ry = lower ? 0.23 : 0.28;
+  const angle = Math.random() * Math.PI * 2;
+  const radius = Math.sqrt(Math.random());
+  asciiParticles.push({
+    x: cx + Math.cos(angle) * rx * radius,
+    y: cy + Math.sin(angle) * ry * radius,
+    glyph: asciiGlyphs[Math.floor(Math.random() * asciiGlyphs.length)],
+    phase: Math.random() * Math.PI * 2,
+    size: 8 + Math.random() * 4,
+    hue: Math.random()
+  });
+}
+function drawAsciiButterfly(now) {
+  if (!butterflyCanvas || !butterflyCtx) return;
+  const rect = butterflyCanvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (butterflyCanvas.width !== Math.round(rect.width * dpr) || butterflyCanvas.height !== Math.round(rect.height * dpr)) {
+    butterflyCanvas.width = Math.round(rect.width * dpr);
+    butterflyCanvas.height = Math.round(rect.height * dpr);
+  }
+  const ctx = butterflyCtx;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, rect.width, rect.height);
+  const beat = isPlaying ? 1 : 0.35;
+  const flutter = 1 + Math.sin(now * 0.0022) * 0.035 * beat;
+  const centerX = rect.width * 0.5;
+  const centerY = rect.height * 0.48;
+  ctx.textAlign = "center";
+  for (const p of asciiParticles) {
+    const pulse = Math.sin(now * 0.002 + p.phase) * 0.012 * beat;
+    const x = centerX + p.x * rect.width * flutter + pulse * rect.width;
+    const y = centerY + p.y * rect.height + Math.sin(now * 0.0015 + p.phase) * 2.2;
+    const pink = p.hue > 0.38;
+    ctx.globalAlpha = 0.28 + (Math.sin(now * 0.0028 + p.phase) + 1) * 0.22;
+    ctx.fillStyle = pink ? (p.hue > 0.8 ? "#ffb0e8" : "#ff54c9") : "#a7ff72";
+    ctx.font = `${p.size}px "DM Mono", monospace`;
+    ctx.fillText(p.glyph, x, y);
+  }
+  ctx.globalAlpha = 0.8;
+  ctx.fillStyle = "#b8ff72";
+  ctx.font = 'bold 13px "DM Mono", monospace';
+  ctx.fillText("│", centerX, centerY + rect.height * 0.27);
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(drawAsciiButterfly);
+}
+if (butterflyCtx) requestAnimationFrame(drawAsciiButterfly);
+\n// Format Switcher
 const modes = ["vinyl", "mp3", "wave"];
 let modeIdx = 0;
 
@@ -48,6 +106,7 @@ function switchMode(mode, btnEl) {
   document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
   document.getElementById("view-" + mode).classList.add("active");
   document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".mode-btn").forEach((b, i) => b.setAttribute("aria-pressed", String(i === modeIdx)));
   if (btnEl) btnEl.classList.add("active");
   else document.querySelectorAll(".mode-btn")[modeIdx].classList.add("active");
 }
@@ -159,6 +218,7 @@ async function syncPlayback() {
 
   document.getElementById("vinyl-disc").classList.toggle("playing", isPlaying);
   document.getElementById("tonearm").classList.toggle("playing", isPlaying);
+  document.getElementById("ascii-cat")?.classList.toggle("playing", isPlaying);
   document.getElementById("m-state").textContent = isPlaying ? "▶ PLAYING" : "⏸ PAUSED";
   ["v-play", "w-play"].forEach(id => document.getElementById(id).textContent = isPlaying ? "⏸" : "▶");
 
@@ -168,6 +228,7 @@ async function syncPlayback() {
     currentTrackId = state.item.id;
     fetchLyrics(title, state.item.artists[0].name, Math.round(trackDurationMs / 1000));
     fetchRecentlyPlayed();
+    fetchQueue();
   }
 }
 
@@ -194,6 +255,23 @@ async function togglePlay() {
 async function playerAction(action) {
   await spotifyFetch("/me/player/" + action, "POST");
   setTimeout(syncPlayback, 400);
+}
+
+// ================= UP NEXT =================
+async function fetchQueue() {
+  const data = await spotifyFetch("/me/player/queue");
+  const list = document.getElementById("next-up-list");
+  if (!list) return;
+  const tracks = (data?.queue || []).slice(0, 5);
+  if (!tracks.length) {
+    list.innerHTML = '<div class="empty-state">Nothing waiting in the queue.<br>Pick the next little obsession ♫</div>';
+    return;
+  }
+  list.innerHTML = tracks.map(track => {
+    const art = track.album?.images?.[2]?.url || track.album?.images?.[0]?.url || "";
+    const artist = (track.artists || []).map(a => a.name).join(", ");
+    return `<div class="queue-item"><img src="${art}" alt=""><div class="queue-meta"><div class="q-title">${track.name}</div><div class="q-artist">${artist}</div></div></div>`;
+  }).join("");
 }
 
 // ================= RECENTLY PLAYED =================
@@ -295,4 +373,6 @@ setInterval(syncPlayback, 3000);
 await handleAuthCallback();
 syncPlayback();
 fetchRecentlyPlayed();
+fetchQueue();
 })();
+setInterval(fetchQueue, 15000);
