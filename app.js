@@ -123,6 +123,25 @@ function drawAsciiButterfly(now) {
 }
 if(butterflyCtx)requestAnimationFrame(drawAsciiButterfly);
 
+// A tiny ASCII companion: two hand-composed poses alternate while playback is active.
+const catEl=document.getElementById("ascii-cat");
+const catFrames=[
+String.raw` /\_/\\
+( o.o )
+ / >🎵`,
+String.raw` /\_/\\
+( -.- )
+ < \  ♪`,
+String.raw` /\_/\\
+( o.o )
+ / >♫`
+];
+let catFrameIndex=0;
+setInterval(()=>{
+  if(!catEl)return;
+  if(isPlaying){catFrameIndex=(catFrameIndex+1)%catFrames.length;catEl.textContent=catFrames[catFrameIndex];}
+  else {catEl.textContent=catFrames[0];}
+},260);
 // Format Switcher
 const modes = ["vinyl", "mp3", "wave"];
 let modeIdx = 0;
