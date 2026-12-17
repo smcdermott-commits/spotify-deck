@@ -559,3 +559,8 @@ body{overflow-x:hidden}
 .tweak-toggle{z-index:10000!important;pointer-events:auto!important}
 .tweak-panel{z-index:10001!important;pointer-events:auto!important}
 .ascii-butterfly{z-index:0!important;pointer-events:none!important}
+
+/* The upstream animal renderer draws transparent, layered canvas art. */
+.ascii-butterfly{opacity:.76!important;mix-blend-mode:screen;}
+.ascii-bokeh{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:.22;mix-blend-mode:screen;}
+.tweak-row input[type="checkbox"]{grid-column:1/-1;justify-self:end;accent-color:#d69ab8;width:16px;height:16px;}
